@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hukum Newton tentang Gerak | Panduan Fisika Mendalam</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1f2937; /* Dark Gray Text */
+            background-color: #f9fafb; /* Light Gray Background */
+        }
+        .sidebar-active-link {
+            color: #4f46e5; /* Indigo-600 */
+            border-left: 3px solid #4f46e5;
+            font-weight: 600;
+        }
+        /* Custom CSS to hide scrollbar on sidebar but allow scrolling */
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Mobile Header/Toggle -->
+    <header class="md:hidden sticky top-0 bg-white shadow-md z-30">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200">
+            <h1 class="text-lg font-bold text-gray-800">Hukum Newton Guide</h1>
+            <button id="menu-toggle" class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out w-64 bg-white border-r border-gray-200 p-6 pt-12 overflow-y-auto custom-scrollbar md:block z-20">
+            
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3 border-b pb-2">HUKUM NEWTON TENTANG GERAK</h2>
+            
+            <!-- Section: Identifikasi -->
+            <div class="mb-6">
+                <p class="text-sm font-semibold text-gray-800 mb-2">1. Identifikasi Awal</p>
+                <a href="#kesiapan" class="block py-1 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-r">Kesiapan Belajar Prasyarat</a>
+            </div>
+
+            <!-- Section: Sub-Materi (5 Pertemuan) -->
+            <div class="mb-6">
+                <p class="text-sm font-semibold text-gray-800 mb-2">2. Sub-Materi (5 Pertemuan)</p>
+                <a href="#hukum-1" class="block py-1 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-r sidebar-active-link">Konsep Gaya & Hukum I Newton</a>
+                <a href="#hukum-2" class="block py-1 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-r">Hukum II Newton ($\Sigma F = ma$)</a>
+                <a href="#aplikasi-dasar" class="block py-1 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-r">Aplikasi Dasar (Bidang Datar/Lift)</a>
+                <a href="#aplikasi-lanjutan" class="block py-1 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-r">Aplikasi Lanjutan (Gesek/Katrol)</a>
+                <a href="#hukum-3" class="block py-1 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-r">Hukum III Newton (Aksi-Reaksi)</a>
+            </div>
+
+             <!-- Section: Tambahan -->
+             <div class="mb-6">
+                <p class="text-sm font-semibold text-gray-800 mb-2">3. Tambahan</p>
+                <a href="#kktp" class="block py-1 px-3 text-sm text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-r">Kriteria Ketercapaian Tujuan Pembelajaran (KKTP)</a>
+            </div>
+            
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow p-6 md:ml-64 pt-6 md:pt-12">
+            <div class="max-w-4xl mx-auto lg:px-8">
+                
+                <!-- Main Title and Intro -->
+                <article class="prose lg:prose-lg">
+                    <h1 class="text-4xl font-extrabold text-gray-900 mb-4">Hukum Newton tentang Gerak</h1>
+                    <p class="text-lg text-gray-600 mb-8 border-l-4 border-indigo-500 pl-4 py-1 bg-white shadow-sm rounded-r-lg">
+                        Panduan ini disusun untuk Mata Pelajaran Fisika Kelas XI SMA Semester Ganjil. Materi meliputi konsep gaya, inersia, dan penerapan matematis Hukum I, II, dan III Newton.
+                    </p>
+
+                    <!-- Divider -->
+                    <div class="border-t border-gray-300 my-8"></div>
+
+                    <!-- Kesiapan Belajar Prasyarat -->
+                    <section id="kesiapan" class="mb-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-200">1. Kesiapan Belajar Prasyarat</h2>
+                        <p class="text-gray-700 mb-4">Sebelum memulai panduan utama, pastikan Anda menguasai prasyarat berikut:</p>
+                        <ul class="list-disc list-inside space-y-2 ml-4">
+                            <li><strong>Konsep Gaya dan Vektor:</strong> Memahami dasar-dasar gaya, jenis-jenis gaya, dan kemampuan menjumlahkan/menguraikan vektor (Gaya).</li>
+                            <li><strong>Aljabar Dasar:</strong> Kemampuan menyelesaikan persamaan linear dan sistem persamaan, yang esensial untuk menghitung variabel pada Hukum II Newton.</li>
+                            <li><strong>Konsep Inersia:</strong> Memahami kecenderungan benda untuk mempertahankan keadaannya (materi dasar dari SMP).</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Divider -->
+                    <div class="border-t border-gray-300 my-8"></div>
+
+
+                    <!-- HUKUM I NEWTON -->
+                    <section id="hukum-1" class="mb-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-200">2. Konsep Gaya & Hukum I Newton</h2>
+                        <h3 class="text-xl font-semibold text-gray-700 mt-6 mb-3">2.1 Inersia dan Kesetimbangan</h3>
+                        <p>Hukum I Newton, atau Hukum Kelembaman (Inersia), menyatakan bahwa sebuah benda akan tetap diam atau bergerak lurus beraturan jika gaya total ($\Sigma F$) yang bekerja padanya adalah nol.</p>
+
+                        <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-lg shadow-sm my-4">
+                            <h4 class="font-bold text-indigo-800 mb-2">Rumus Kesetimbangan</h4>
+                            <p class="text-center text-lg font-mono text-indigo-900">$$\Sigma \vec{F} = 0$$</p>
+                            <p class="text-sm text-indigo-700 mt-2">Kondisi ini mencakup benda yang diam (kecepatan $v=0$) atau benda yang bergerak dengan kecepatan konstan ($v \neq 0$, $a=0$).</p>
+                        </div>
+                    </section>
+
+                    <!-- HUKUM II NEWTON -->
+                    <section id="hukum-2" class="mb-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-200">3. Hukum II Newton ($\Sigma F = ma$)</h2>
+                        <h3 class="text-xl font-semibold text-gray-700 mt-6 mb-3">3.1 Hubungan Gaya, Massa, dan Percepatan</h3>
+                        <p>Hukum II Newton menjelaskan bahwa percepatan ($\vec{a}$) yang dihasilkan oleh gaya total ($\Sigma \vec{F}$) yang bekerja pada suatu benda berbanding lurus dengan gaya total dan berbanding terbalik dengan massa ($m$) benda tersebut.</p>
+
+                        <div class="bg-gray-100 border border-gray-300 p-4 rounded-lg shadow-sm my-4">
+                            <h4 class="font-bold text-gray-800 mb-2">Persamaan Hukum II Newton</h4>
+                            <p class="text-center text-lg font-mono text-gray-900">$$\Sigma \vec{F} = m \cdot \vec{a}$$</p>
+                            <p class="text-sm text-gray-700 mt-2">Langkah wajib dalam memecahkan masalah Hukum II Newton adalah membuat **Diagram Gaya Bebas (DGB)** yang akurat.</p>
+                        </div>
+                    </section>
+
+                    <!-- Aplikasi Dasar -->
+                    <section id="aplikasi-dasar" class="mb-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-200">4. Aplikasi Dasar Hukum II Newton</h2>
+                        <h3 class="text-xl font-semibold text-gray-700 mt-6 mb-3">4.1 Analisis Gerak Vertikal (Sistem Lift/Elevator)</h3>
+                        <p>Sistem lift adalah contoh penerapan Hukum II Newton pada gerak vertikal. Gaya utama yang terlibat adalah Gaya Berat ($W$) dan Gaya Tegangan Tali ($T$).</p>
+                        <ul class="list-disc list-inside space-y-2 ml-4">
+                            <li><strong>Lift Bergerak ke Atas dengan $a$:</strong> $\Sigma F = T - W = m \cdot a \implies T = W + m \cdot a$ (Tegangan tali membesar).</li>
+                            <li><strong>Lift Bergerak ke Bawah dengan $a$:</strong> $\Sigma F = W - T = m \cdot a \implies T = W - m \cdot a$ (Tegangan tali mengecil).</li>
+                        </ul>
+                    </section>
+
+                    <!-- Aplikasi Lanjutan -->
+                    <section id="aplikasi-lanjutan" class="mb-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-200">5. Aplikasi Lanjutan Hukum Newton</h2>
+                        <h3 class="text-xl font-semibold text-gray-700 mt-6 mb-3">5.1 Analisis Gaya Gesek ($f_s$ dan $f_k$)</h3>
+                        <p>Gaya Gesek adalah gaya yang melawan kecenderungan gerak. Terdapat dua jenis:</p>
+                        <div class="flex flex-wrap gap-4 mt-3">
+                            <div class="flex-1 min-w-[200px] bg-white p-4 border rounded-lg shadow-sm">
+                                <p class="font-bold text-lg text-red-600">Gaya Gesek Statis ($f_s$)</p>
+                                <p>Melawan kecenderungan gerak, besarnya hingga nilai maksimum $f_{s,max} = \mu_s N$.</p>
+                            </div>
+                            <div class="flex-1 min-w-[200px] bg-white p-4 border rounded-lg shadow-sm">
+                                <p class="font-bold text-lg text-blue-600">Gaya Gesek Kinetis ($f_k$)</p>
+                                <p>Melawan gerak yang sudah terjadi, besarnya konstan $f_k = \mu_k N$, di mana $\mu_k < \mu_s$.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- HUKUM III NEWTON -->
+                    <section id="hukum-3" class="mb-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-200">6. Hukum III Newton (Aksi-Reaksi)</h2>
+                        <h3 class="text-xl font-semibold text-gray-700 mt-6 mb-3">6.1 Karakteristik Pasangan Aksi-Reaksi</h3>
+                        <p>Hukum III Newton menyatakan bahwa untuk setiap gaya aksi, terdapat gaya reaksi yang sama besar dan berlawanan arah.</p>
+                        <p class="bg-yellow-100 border-l-4 border-yellow-500 p-3 mt-4 text-yellow-800 rounded-r-lg">
+                            Penting! Pasangan aksi-reaksi **selalu bekerja pada benda yang berbeda**. Contoh: Gaya Bumi menarik Apel (Aksi) dan Gaya Apel menarik Bumi (Reaksi).
+                        </p>
+                    </section>
+
+                    <!-- KKTP (Tambahan) -->
+                    <div class="border-t border-gray-300 my-10"></div>
+                    <section id="kktp" class="mb-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-200">7. Kriteria Ketercapaian Tujuan Pembelajaran (KKTP)</h2>
+                        
+                        <div class="overflow-x-auto mt-4">
+                            <table class="min-w-full divide-y divide-gray-200 bg-white shadow-md rounded-lg">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tujuan Pembelajaran (TP)</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kriteria Ketercapaian</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-normal text-sm font-medium text-gray-900">TP 1: Menganalisis konsep inersia dan merumuskan Hukum I Newton.</td>
+                                        <td class="px-6 py-4 whitespace-normal text-sm text-gray-700">Mampu mengidentifikasi minimal 3 fenomena inersia di kehidupan nyata dan merumuskan $\Sigma F=0$ sebagai syarat kesetimbangan.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-normal text-sm font-medium text-gray-900">TP 2: Mampu menerapkan Hukum II Newton ($\Sigma F = ma$).</td>
+                                        <td class="px-6 py-4 whitespace-normal text-sm text-gray-700">Mampu membuat DGB yang benar untuk minimal 2 skenario kompleks (lift/katrol), dan menghitung variabel yang diminta dengan akurasi minimal 80%.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-normal text-sm font-medium text-gray-900">TP 3: Mampu menghubungkan Hukum III Newton (Aksi-Reaksi).</td>
+                                        <td class="px-6 py-4 whitespace-normal text-sm text-gray-700">Dapat menjelaskan perbedaan mendasar antara pasangan gaya Aksi-Reaksi (bekerja pada benda berbeda) dan gaya keseimbangan (bekerja pada benda yang sama).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </article>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // JavaScript for Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Hide sidebar on link click in mobile view
+        const sidebarLinks = sidebar.querySelectorAll('a');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+        
+        // Simple active link mechanism
+        const sections = ['hukum-1', 'hukum-2', 'aplikasi-dasar', 'aplikasi-lanjutan', 'hukum-3', 'kktp', 'kesiapan'];
+        const links = {};
+        
+        // Map section ID to corresponding link element
+        sidebarLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                const id = href.substring(1);
+                links[id] = link;
+            }
+        });
+
+        // Observer for updating active link on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Remove active class from all links
+                    Object.values(links).forEach(link => {
+                        link.classList.remove('sidebar-active-link');
+                    });
+                    
+                    // Add active class to the visible section's link
+                    const activeLink = links[entry.target.id];
+                    if (activeLink) {
+                        activeLink.classList.add('sidebar-active-link');
+                    }
+                }
+            });
+        }, {
+            rootMargin: '0px 0px -60% 0px', // Adjust sensitivity
+            threshold: 0.1
+        });
+
+        // Observe all content sections
+        sections.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                observer.observe(element);
+            }
+        });
+    </script>
+</body>
+</html>

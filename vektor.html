@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Kucing.sch | Fisika Untuk Semua</title>
+    <style>
+        /* --- RESET & VARIABEL DASAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            /* Menghaluskan font di iOS / macOS */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #2d3748;
+            --sidebar-bg: #ffffff;
+            --primary-color: #3182ce;
+            --border-color: #e2e8f0;
+            --accent-bg: #edf2f7;
+            --success-color: #38a169;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- SIDEBAR NAVIGASI (Default untuk Laptop/Desktop) --- */
+        aside {
+            width: 300px;
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            /* Kecepatan scroll yang mulus di iOS */
+            -webkit-overflow-scrolling: touch; 
+        }
+
+        aside h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .nav-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-group h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-group ul {
+            list-style: none;
+        }
+
+        .nav-group ul li a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-group ul li a:hover, .nav-group ul li a.active {
+            background-color: var(--accent-bg);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* --- KONTEN UTAMA (Default untuk Laptop/Desktop) --- */
+        main {
+            margin-left: 400px; 
+            max-width: 1400px;
+            width: 100%;
+            padding: 3rem 4rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+            line-height: 1.2;
+        }
+
+        .meta-info {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        article h2 {
+            font-size: 1.75rem;
+            margin: 2rem 0 1rem 0;
+            color: #2d3748;
+        }
+        .dimensi {
+            list-style-position: inside;
+
+        }
+
+        article p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* --- KOTAK MATERI / RUMUS --- */
+        .formula-box {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* --- KOTAK LATIHAN SOAL & PEMBAHASAN --- */
+        .problem-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .problem-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: #2c5282;
+        }
+
+        details {
+            margin-top: 1rem;
+            background-color: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-radius: 4px;
+        }
+
+        summary {
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            color: var(--success-color);
+            cursor: pointer;
+            outline: none;
+            /* Menghilangkan highlight abu-abu saat di-tap di iOS */
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        .solution-content {
+            padding: 1rem;
+            border-top: 1px solid #c6f6d5;
+            background-color: #ffffff;
+        }
+
+        .solution-content li {
+            list-style-type: none;
+        }
+
+        /* ==========================================================================
+           PENGATURAN KHUSUS SMARTPHONE (ANDROID & iOS) - Lebar layar di bawah 768px
+           ========================================================================== */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column; /* Mengubah susunan bertumpuk vertikal */
+            }
+
+            /* Mengubah Sidebar menjadi Top Navbar yang bisa di-scroll horizontal */
+            aside {
+                width: 100%;
+                height: auto;
+                position: sticky; /* Tetap menempel di atas layar saat halaman di-scroll */
+                top: 0;
+                left: 0;
+                z-index: 100;
+                padding: 0.75rem 1rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            aside h2 {
+                font-size: 1.1rem;
+                margin-bottom: 0.25rem;
+                text-align: center;
+            }
+
+            /* Pembungkus grup navigasi agar bisa memanjang ke samping */
+            .nav-container-mobile {
+                display: flex;
+                overflow-x: auto; /* Mengaktifkan scroll horizontal */
+                white-space: nowrap; /* Mencegah menu turun ke bawah */
+                gap: 1.5rem;
+                padding-bottom: 0.5rem;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Menyembunyikan scrollbar agar terlihat bersih di Android/iOS */
+            .nav-container-mobile::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-group {
+                margin-bottom: 0;
+                display: inline-block;
+            }
+
+            .nav-group h3 {
+                font-size: 0.75rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .nav-group ul {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            .nav-group ul li a {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            /* Menyesuaikan area Konten Utama untuk Layar HP */
+            main {
+                margin-left: 0;
+                padding: 1.5rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            article p {
+                font-size: 0.95rem; /* Ukuran teks yang nyaman di HP */
+            }
+
+            .problem-card {
+                padding: 1rem;
+                margin: 1.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <h2>KUCING FISIKA</h2>
+        
+        <div class="nav-container-mobile">
+            <div class="nav-group">
+                <h3>Pengukuran</h3>
+                <ul>
+                    <li><a href="index.html" class="active">Besaran & Satuan</a></li>
+                    <li><a href="vektor.html">Vektor</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <h3>Kinematika</h3>
+                <ul>
+                    <li><a href="#">GLB & GLBB</a></li>
+                    <li><a href="#">Parabola</a></li>
+                    <li><a href="#">Melingkar</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <h3>Dinamika</h3>
+                <ul>
+                    <li><a href="#">Hukum Newton</a></li>
+                    <li><a href="#">Gaya Gesek</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Vektor</h1>
+            <div class="meta-info">Vektor • Oleh: Kucing.Sch</div>
+        </header>
+
+        <article>
+            <p>Fisika adalah ilmu yang didasarkan pada pengukuran. <strong>Besaran</strong> adalah segala sesuatu yang dapat diukur dan dinyatakan dengan angka, sedangkan satuan adalah pembanding dalam pengukuran tersebut. Besaran dalam fisika dibagi menjadi dua jenis yaitu <strong>besaran pokok dan besaran turunan</strong>.</p>
+
+            <h2>1. Besaran Pokok</h2>
+            <p>Besaran pokok adalah besaran yang satuannya telah ditetapkan terlebih dahulu.</p>
+            
+            <h2>2. Besaran Turunan</h2>
+            <p>Besaran turunan adalah besaran yang merupakan hasil turunan besaran pokok. Besaran turunan biasanya terdiri dari beberapa besaran pokok, misalnya <strong>besaran luas</strong> yang merupakan gabungan dari dua besaran pokok <strong>panjang</strong>.</p>
+            
+            <h2>3. Satuan</h2>
+            <p><strong>Satuan</strong> adalah sebuah pembanding atau acuan mutlak untuk sebuah besaran tertentu. Setiap besaran <strong>(pokok atau turunan)</strong> diwakili dengan pembandin atau satuannya masing-masing.</p>
+            <div class="formula-box">
+                <strong>💡 Catatan Penting:</strong>
+                <p>7 Besaran Pokok meliputi: Panjang (m), Massa (kg), Waktu (s), Suhu (K), Kuat Arus (A), Intensitas Cahaya (cd), dan Jumlah Zat (mol).</p>
+                <p>Contoh besaran turunan: Gaya (N), Momentum (Kg m/s), Kecepatan (m/s), Percepatan (m/s²)</p>
+            </div>
+
+            <h2>4. Dimensi</h2>
+            <p>Dimensi adalah lambang untuk sebuah besaran pokok, bisa juga diartikan cara penulisan sebuah besaran untuk menunjukkan besaran pokok apa yang menyusunnya. Dimensi dasar yang harus diketahui adalah dimensi dari <strong>7 besaran pokok</strong>.</p>
+            <ul class="dimensi">
+                <li>Panjang <strong>[L]</strong></li>
+                <li>Massa <strong>[M]</strong></li>
+                <li>Waktu <strong>[T]</strong></li>
+                <li>Kuat Arus Listrik <strong>[I]</strong></li>
+                <li>Suhu <strong>[θ]</strong></li>
+                <li>Jumlah Zat <strong>[N]</strong></li>
+                <li>Intensitas Cahaya <strong>[J]</strong></li>
+            </ul>
+            <h2>5. Latihan Soal</h2>
+
+            <div class="problem-card">
+                <h4>Contoh Soal 1: Dimensi Gaya</h4>
+                <p>Gaya didefinisikan sebagai hasil kali <strong>massa</strong> dengan <strong>percepatan</strong> (F = m · a). Tentukan dimensi dari besaran gaya tersebut!</p>
+                
+                <details>
+                    <summary>Lihat Pembahasan</summary>
+                    <div class="solution-content">
+                        <p><strong>Langkah Penyelesaian:</strong></p>
+                        <p>1. Rumus gaya: F = m · a</p>
+                        <p>2. Dimensi komponen:</p>
+                        <ul>
+                            <li>Massa (m) = <strong>[M]</strong></li>
+                            <li>Percepatan (a) = <strong>[L][T]⁻²</strong></li>
+                        </ul>
+                        <p>3. Dimensi gaya adalah <strong>[M][L][T]⁻²</strong>.</p>
+                    </div>
+                </details>
+            </div>
+            <div class="problem-card">
+                <h4>Contoh Soal 2: Dimensi Tekanan</h4>
+                <p>Tekanan didefinisikan sebagai <strong>gaya</strong> dibagi <strong>luas bidang tekan</strong> (P = F / A). Tentukan dimensi dari besaran tekanan tersebut!</p>
+                
+                <details>
+                    <summary>Lihat Pembahasan</summary>
+                    <div class="solution-content">
+                        <p><strong>Langkah Penyelesaian:</strong></p>
+                        <p>1. Rumus tekanan: P = F / A</p>
+                        <p>2. Dimensi komponen:</p>
+                        <ul>
+                            <li>Gaya (N) = <strong>[M][L][T]⁻²</strong></li>
+                            <li>Tekanan (m²) = <strong>[L]²</strong></li>
+                        </ul>
+                        <p>3. Dimensi tekanan adalah <strong>[M][L]⁻¹[T]⁻²</strong>.</p>
+                    </div>
+                </details>
+            </div>
+        </article>
+    </main>
+
+</body>
+</html>
